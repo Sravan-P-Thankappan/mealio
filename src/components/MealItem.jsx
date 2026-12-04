@@ -1,8 +1,13 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { currencyFormatter } from '../util/formatting'
 import Button from './Button'
+import { CartContext } from '../store/CartContext'
 
 export default function MealItem({ meal }) {
+    const { addItem } = useContext(CartContext)
+    function addToCart() {
+        addItem(meal);
+    }
     return (
         <li className='meal-item'>
             <article>
@@ -13,7 +18,7 @@ export default function MealItem({ meal }) {
                     <p className='meal-item-description'>{meal.description}</p>
                 </div>
                 <p className="meal-item-actions">
-                    <Button textOnly={false}>
+                    <Button onClick={addToCart} textOnly={false}>
                         Add to Cart
                     </Button>
                 </p>
